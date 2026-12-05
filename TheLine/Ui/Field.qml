@@ -1,6 +1,6 @@
 import QtQuick
 
-// A field: 1 px border, a › prompt in accent. A secret is never drawn: each character is an accent tick instead.
+// A field: 1 px border, a › prompt in accent. A secret is drawn as dots.
 FocusScope {
     id: field
 
@@ -39,16 +39,37 @@ FocusScope {
         focus: true
         x: Theme.u(44)
         width: parent.width - Theme.u(62)
-        anchors.verticalCenter: parent.verticalCenter
+        height: parent.height
+        verticalAlignment: TextInput.AlignVCenter
         clip: true
         echoMode: field.secret ? TextInput.Password : TextInput.Normal
-        // the real input stays (it owns the keyboard), a secret is simply not painted
-        color: field.secret ? "transparent" : Theme.text
+        passwordCharacter: "•"
+        color: Theme.text
         selectionColor: Theme.accent
         selectedTextColor: Theme.accentText
         cursorDelegate: Rectangle {
-            width: field.secret ? 0 : 1
+            id: caret
+            width: 2
             color: Theme.accent
+            visible: input.cursorVisible
+
+            // a cursor of our own does not blink by itself; it stays lit while it moves
+            SequentialAnimation {
+                id: blink
+                running: input.cursorVisible
+                loops: Animation.Infinite
+                PropertyAction { target: caret; property: "opacity"; value: 1 }
+                PauseAnimation { duration: 530 }
+                PropertyAction { target: caret; property: "opacity"; value: 0 }
+                PauseAnimation { duration: 530 }
+            }
+            Connections {
+                target: input
+                function onCursorPositionChanged() {
+                    if (blink.running)
+                        blink.restart();
+                }
+            }
         }
         font.family: Theme.fontMono
         font.pixelSize: Theme.u(17)
@@ -56,26 +77,22 @@ FocusScope {
 
         Text {
             visible: input.text === "" && field.placeholder !== ""
+            anchors.verticalCenter: parent.verticalCenter
+            leftPadding: Theme.u(6)
             text: field.placeholder
             color: Theme.muted
             font: input.font
         }
     }
 
-    Row {
-        visible: field.secret
-        x: Theme.u(44)
-        anchors.verticalCenter: parent.verticalCenter
-        spacing: Theme.u(6)
-        Repeater {
-            model: Math.min(input.text.length, 40)
-            Rectangle {
-                width: 2
-                height: Theme.u(14)
-                color: Theme.accent
-            }
-        }
+    // the whole box takes the click, not only the line of text
+    HoverHandler {
+        cursorShape: Qt.IBeamCursor
     }
+    TapHandler {
+        onTapped: input.forceActiveFocus()
+    }
+
     function forceActive() {
         input.forceActiveFocus();
     }
