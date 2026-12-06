@@ -70,6 +70,7 @@ Rectangle {
         Text {
             visible: input.text === ""
             anchors.verticalCenter: parent.verticalCenter
+            textFormat: Text.PlainText
             text: field.placeholder
             font: input.font
             color: Theme.muted

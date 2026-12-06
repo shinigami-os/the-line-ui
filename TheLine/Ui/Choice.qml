@@ -84,6 +84,7 @@ FocusScope {
                     spacing: Theme.u(3)
                     Text {
                         width: parent.width
+                        textFormat: Text.PlainText
                         text: opt.modelData.label
                         elide: Text.ElideRight
                         color: Theme.text
@@ -93,6 +94,7 @@ FocusScope {
                     }
                     Text {
                         width: parent.width
+                        textFormat: Text.PlainText
                         text: opt.modelData.sub ?? ""
                         visible: text !== ""
                         elide: Text.ElideRight

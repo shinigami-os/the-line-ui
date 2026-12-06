@@ -28,6 +28,7 @@ FocusScope {
     Text {
         x: Theme.u(18)
         anchors.verticalCenter: parent.verticalCenter
+        textFormat: Text.PlainText
         text: field.prompt
         color: Theme.accent
         font.family: Theme.fontMono
@@ -79,6 +80,7 @@ FocusScope {
             visible: input.text === "" && field.placeholder !== ""
             anchors.verticalCenter: parent.verticalCenter
             leftPadding: Theme.u(6)
+            textFormat: Text.PlainText
             text: field.placeholder
             color: Theme.muted
             font: input.font

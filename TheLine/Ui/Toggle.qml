@@ -25,6 +25,7 @@ Rectangle {
     Text {
         x: Theme.u(12)
         y: toggle.compact ? (parent.height - height) / 2 : (parent.height - height - subText.height - 2) / 2
+        textFormat: Text.PlainText
         text: toggle.label
         font.family: Theme.fontUi
         font.pixelSize: Theme.u(13)
@@ -37,6 +38,7 @@ Rectangle {
         x: toggle.compact ? toggle.width - width - 12 : 12
         y: toggle.compact ? (parent.height - height) / 2 : parent.height / 2 + 1
         width: toggle.compact ? implicitWidth : toggle.width - 24
+        textFormat: Text.PlainText
         text: toggle.sub
         elide: Text.ElideRight
         font.family: Theme.fontMono

@@ -46,6 +46,7 @@ Item {
     Text {
         id: reserveText
         visible: false
+        textFormat: Text.PlainText
         text: reading.reserve
         font.family: Theme.fontMono
         font.pixelSize: Theme.u(12)
@@ -53,6 +54,7 @@ Item {
 
     Text {
         id: labelText
+        textFormat: Text.PlainText
         text: reading.label
         font.family: Theme.fontUi
         font.pixelSize: Theme.u(9)
@@ -72,6 +74,7 @@ Item {
         id: valueText
         x: reading._decoW
         y: Theme.u(11)
+        textFormat: Text.PlainText
         text: reading.value
         font.family: Theme.fontMono
         font.pixelSize: Theme.u(12)
@@ -90,6 +93,7 @@ Item {
         id: wideText
         x: reading._decoW
         y: Theme.u(11)
+        textFormat: Text.PlainText
         text: reading.wide
         font.family: Theme.fontMono
         font.pixelSize: Theme.u(12)

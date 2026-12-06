@@ -14,6 +14,7 @@ Rectangle {
     Text {
         id: cap
         anchors.centerIn: parent
+        textFormat: Text.PlainText
         text: parent.label
         color: parent.lit ? Theme.text : Theme.muted
         font.family: Theme.fontMono

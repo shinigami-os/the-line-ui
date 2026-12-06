@@ -60,6 +60,7 @@ Item {
     }
     Text {
         anchors.centerIn: parent
+        textFormat: Text.PlainText
         text: btn.label
         color: Theme.error
         font.family: Theme.fontUi

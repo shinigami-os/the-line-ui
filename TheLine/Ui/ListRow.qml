@@ -40,6 +40,7 @@ Rectangle {
         clip: true
 
         Text {
+            textFormat: Text.PlainText
             text: row.label
             color: Theme.text
             font.family: Theme.fontUi
@@ -48,6 +49,7 @@ Rectangle {
         }
         Text {
             anchors.baseline: parent.children[0].baseline
+            textFormat: Text.PlainText
             text: row.detail
             visible: text !== ""
             color: Theme.muted
@@ -60,6 +62,7 @@ Rectangle {
         anchors.right: parent.right
         anchors.rightMargin: Theme.u(18)
         anchors.verticalCenter: parent.verticalCenter
+        textFormat: Text.PlainText
         text: row.sub
         color: row.subColor
         font.family: Theme.fontMono
