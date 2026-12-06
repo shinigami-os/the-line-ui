@@ -15,7 +15,9 @@ Item {
 
     function press() {
         if (!clock.running) {
-            clock.startedAt = Date.now();
+            // from where it is when it is still draining back, not from empty (it flickered)
+            drain.stop();
+            clock.startedAt = Date.now() - held * holdMs;
             clock.running = true;
         }
     }

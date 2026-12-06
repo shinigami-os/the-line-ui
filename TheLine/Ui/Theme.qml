@@ -49,7 +49,9 @@ QtObject {
 
     // Sizes are written for scale 1 (The Line's shell); an app on a bigger canvas (the installer) sets it.
     property real scale: 1
+    // A size is never less than a pixel, but 0 stays 0 (and a negative offset stays one).
     function u(n) {
-        return Math.max(1, Math.round(n * scale));
+        const v = Math.round(n * scale);
+        return n === 0 ? 0 : n > 0 ? Math.max(1, v) : Math.min(-1, v);
     }
 }
