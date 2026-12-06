@@ -19,3 +19,4 @@ singleton Theme 1.0 Theme.qml
 Tile 1.0 Tile.qml
 singleton Time 1.0 Time.qml
 Toggle 1.0 Toggle.qml
+singleton Version 1.1 Version.qml

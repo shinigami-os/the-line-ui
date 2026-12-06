@@ -51,6 +51,18 @@ To work on it, link it instead, and every app picks up your edits:
 sudo ln -s "$PWD/TheLine" "$(qtpaths6 --query QT_INSTALL_QML)/TheLine"
 ```
 
+## Versions
+
+`Version.text` is the kit's API level, and the module's version in `qmldir`. An app that needs a part of the kit imports
+the version that has it, `import TheLine.Ui 1.1`: with an older kit installed it stops at once with
+`module "TheLine.Ui" version 1.1 is not installed`. Whoever adds to the kit, or starts an app depending on something
+new in it, raises the minor in `qmldir` and in `Version.qml` together.
+
+| | |
+|---|---|
+| 1.0 | the first release |
+| 1.1 | `Time` can tick by the minute, `SearchField.sideArrowsMove`, `Field` shows dots for secrets, every text is plain text, `Version` |
+
 ## License
 
 GPL-3.0-or-later, like The Line.
