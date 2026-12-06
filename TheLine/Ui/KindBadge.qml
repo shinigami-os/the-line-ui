@@ -13,7 +13,7 @@ Rectangle {
         id: label
         anchors.centerIn: parent
         textFormat: Text.PlainText
-        text: parent.kind === "video" ? "▶ video" : "▶ gif"
+        text: "▶ " + parent.kind
         font.family: Theme.fontMono
         font.pixelSize: Theme.u(9)
         color: "white"
