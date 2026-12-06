@@ -51,6 +51,14 @@ To work on it, link it instead, and every app picks up your edits:
 sudo ln -s "$PWD/TheLine" "$(qtpaths6 --query QT_INSTALL_QML)/TheLine"
 ```
 
+## Tests
+
+    tests/run.sh      every part made at scale 1 and 2, Theme.u, the motion holds, HoldButton, and Version against the qmldir
+    tests/lint.sh     qmllint over the kit, no warning left
+
+They need `qmltestrunner` and `qmllint` (Qt's declarative tools). `tests/stubs/Quickshell` stands in for Quickshell, which
+`Time` and `Keypad` import and which is part of the quickshell program, not a QML module.
+
 ## Versions
 
 `Version.text` is the kit's API level, and the module's version in `qmldir`. An app that needs a part of the kit imports

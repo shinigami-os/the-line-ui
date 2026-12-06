@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 
 // A field: 1 px border, a › prompt in accent. A secret is drawn as dots.

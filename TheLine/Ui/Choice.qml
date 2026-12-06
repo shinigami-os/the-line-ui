@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 
 // A choice between a few options, as the settings app's rows: one row each, its name and what it means, its letter
